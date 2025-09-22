@@ -1,0 +1,489 @@
+@font-face {
+  font-family: 'ClashGrotesk';
+  src: url('/media/ClashGrotesk-Semibold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'ClashGrotesk', sans-serif;
+  background: linear-gradient(135deg, #f5e6d3 0%, #e8d5c4 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#app {
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Background decorative elements */
+.background-decoration {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/media/Background-image.svg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  z-index: -1;
+  opacity: 0.3;
+}
+
+/* Main container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header styles */
+.header {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.logo {
+  height: 80px;
+}
+
+/* Progress bar */
+.progress-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 60px;
+  gap: 10px;
+}
+
+.progress-step {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 16px;
+  border: 3px solid #8B4513;
+  background: #8B4513;
+  color: white;
+  position: relative;
+}
+
+.progress-step.inactive {
+  background: transparent;
+  color: #8B4513;
+  opacity: 0.3;
+}
+
+.progress-step.active {
+  background: #8B4513;
+  color: white;
+  border-color: #8B4513;
+}
+
+.progress-connector {
+  width: 60px;
+  height: 3px;
+  background: #8B4513;
+}
+
+.progress-connector.inactive {
+  opacity: 0.3;
+}
+
+/* Card styles */
+.card {
+  background: white;
+  border-radius: 24px;
+  padding: 60px 40px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  left: -50px;
+  width: 150px;
+  height: 150px;
+  background: linear-gradient(45deg, #FFD700, #FFA500);
+  border-radius: 50%;
+  opacity: 0.1;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  bottom: -50px;
+  right: -50px;
+  width: 200px;
+  height: 200px;
+  background: linear-gradient(45deg, #FFD700, #FFA500);
+  border-radius: 50%;
+  opacity: 0.1;
+}
+
+/* Step header */
+.step-header {
+  text-align: left;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 2;
+}
+
+.step-number {
+  font-size: 18px;
+  color: #8B4513;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.step-title {
+  font-size: 32px;
+  color: #2c1810;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* Content area */
+.content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.question {
+  font-size: 24px;
+  color: #2c1810;
+  margin-bottom: 40px;
+  font-weight: 500;
+}
+
+/* Option cards */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.option-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 3px solid transparent;
+  position: relative;
+}
+
+.option-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.option-card.selected {
+  border-color: #FFD700;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+}
+
+.option-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.option-label {
+  padding: 20px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #2c1810;
+  text-align: center;
+}
+
+/* Button styles */
+.button-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 60px;
+  position: relative;
+  z-index: 2;
+}
+
+.btn {
+  padding: 16px 32px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  font-family: 'ClashGrotesk', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-back {
+  background: transparent;
+  color: #8B4513;
+  border: 2px solid #8B4513;
+}
+
+.btn-back:hover {
+  background: #8B4513;
+  color: white;
+}
+
+.btn-next {
+  background: #8B4513;
+  color: white;
+  border: 2px solid #8B4513;
+}
+
+.btn-next:hover {
+  background: #6B3410;
+  border-color: #6B3410;
+}
+
+.btn-next:disabled {
+  background: #D4B5A0;
+  border-color: #D4B5A0;
+  cursor: not-allowed;
+}
+
+/* Form elements */
+.form-group {
+  margin-bottom: 30px;
+  text-align: left;
+}
+
+.form-label {
+  display: block;
+  font-size: 18px;
+  color: #2c1810;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.form-input {
+  width: 100%;
+  padding: 16px 20px;
+  border: 2px solid #E5D5C8;
+  border-radius: 12px;
+  font-size: 16px;
+  font-family: 'ClashGrotesk', sans-serif;
+  background: #F9F7F4;
+  color: #2c1810;
+  transition: border-color 0.3s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #FFD700;
+}
+
+.form-input::placeholder {
+  color: #A0A0A0;
+}
+
+/* Number selector */
+.number-selector {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.number-option {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  background: #E5D5C8;
+  color: #8B4513;
+  border: none;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'ClashGrotesk', sans-serif;
+}
+
+.number-option:hover {
+  background: #D4B5A0;
+}
+
+.number-option.selected {
+  background: #8B4513;
+  color: white;
+}
+
+/* Toggle buttons */
+.toggle-group {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.toggle-btn {
+  padding: 16px 32px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid #E5D5C8;
+  background: #E5D5C8;
+  color: #8B4513;
+  font-family: 'ClashGrotesk', sans-serif;
+}
+
+.toggle-btn:hover {
+  background: #D4B5A0;
+  border-color: #D4B5A0;
+}
+
+.toggle-btn.selected {
+  background: #8B4513;
+  color: white;
+  border-color: #8B4513;
+}
+
+/* Transport options */
+.transport-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.transport-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px;
+  background: #E5D5C8;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 3px solid transparent;
+}
+
+.transport-option:hover {
+  background: #D4B5A0;
+}
+
+.transport-option.selected {
+  background: #8B4513;
+  color: white;
+  border-color: #FFD700;
+}
+
+.transport-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 12px;
+  fill: currentColor;
+}
+
+.transport-label {
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Date inputs */
+.date-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.date-input {
+  padding: 16px 20px;
+  border: 2px solid #E5D5C8;
+  border-radius: 12px;
+  font-size: 16px;
+  font-family: 'ClashGrotesk', sans-serif;
+  background: #F9F7F4;
+  color: #2c1810;
+  text-align: center;
+}
+
+/* Confirmation styles */
+.confirmation {
+  text-align: center;
+  padding: 40px 0;
+}
+
+.confirmation-title {
+  font-size: 36px;
+  color: #2c1810;
+  margin-bottom: 30px;
+  font-weight: 600;
+}
+
+.confirmation-text {
+  font-size: 18px;
+  color: #5D4E37;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px 15px;
+  }
+  
+  .card {
+    padding: 40px 20px;
+  }
+  
+  .step-title {
+    font-size: 28px;
+  }
+  
+  .question {
+    font-size: 20px;
+  }
+  
+  .options-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .date-group {
+    grid-template-columns: 1fr;
+  }
+  
+  .button-group {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
